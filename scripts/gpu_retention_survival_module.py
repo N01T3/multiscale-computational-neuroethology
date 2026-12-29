@@ -1,4 +1,4 @@
-﻿"""
+"""
 Behavioral Retention, Session Gameplay Duration (Kaplan-Meier Survival Analysis) &
 Selective Attention Competition Module (GPU / N = 10,000 Paired Neurodiverse Brains)
 ====================================================================================
@@ -340,7 +340,7 @@ def main():
         }
         pheno_surv_arrays[f"km_pheno_{pid}_neuro"] = km_b["surv"]
 
-    # +-30% Multi-Parameter Hazard Sensitivity Sweep proving retention gain is structurally invariant!
+    # +/-30% multi-parameter hazard sensitivity sweep
     sens_haz = []
     for tag, mult in [("minus30", 0.70), ("nominal", 1.00), ("plus30", 1.30)]:
         ta, eva, ha = simulate_session_survival(res_p["stage1_goodhart"]["act"], res_p["stage1_goodhart"]["efe"], res_p["stage1_goodhart"]["snr"], SEED_MASTER + 8080,
@@ -383,7 +383,7 @@ def main():
             mat_delta_pp[li, mi] = p1 - p0
             mat_dz[li, mi] = float(np.mean(d_g) / max(1e-9, np.std(d_g, ddof=1)))
 
-    # Merge seamlessly into gpu_frontier_results.json (also syncing exact CRN 5x5 sensitivity bounds!)
+    # Merge survival metrics and 5x5 bounds into gpu_frontier_results.json
     rep = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     rep["level2_gpu_meso_10k"]["sensitivity_5x5_grid"] = {
         "leak_grid": leak_grid,

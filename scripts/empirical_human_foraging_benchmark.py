@@ -280,7 +280,7 @@ def analyze_cohort(cohort_key: str, label: str, rows: list[dict], self_only: boo
     emp_max_fixed = cov_grid[best_idx]
     best_theta = float(grid[best_idx])
 
-    # Strictly leak-free 5-fold subject-grouped CV: cell_stats fit ONLY on tr_subs inside each fold!
+    # 5-fold subject-grouped CV: fit cell_stats strictly on training subjects
     m_hits = {1: np.zeros(len(subs), dtype=int), 2: np.zeros(len(subs), dtype=int), 3: np.zeros(len(subs), dtype=int)}
     sub_to_idx = {s: idx for idx, s in enumerate(subs)}
     for fsubs in folds:
@@ -441,7 +441,7 @@ def render_figure(results: dict, out_path: Path, lang: str = "en"):
     ax.text(0.04, 0.05, r2_txt, transform=ax.transAxes, fontsize=7.0,
             bbox=dict(boxstyle="round,pad=0.32", fc="#F8FAFC", ec="#CBD5E1"))
 
-    # Panel B: 5-Fold Subject-Grouped CV across 4 models (incl. non-AIF 4p M-Time baseline!)
+    # Panel B: 5-fold subject-grouped CV across models
     ax = axes[1]
     labels_b = (
         ["Le Heron 2020\n(N=39, 2,022 tr.)", "Contreras-Huerta 2024\n(N=29, 3,589 tr.)"]
@@ -487,7 +487,7 @@ def render_figure(results: dict, out_path: Path, lang: str = "en"):
     ax.text(0.03, 0.97, dnll_txt, transform=ax.transAxes, va="top", fontsize=6.6,
             bbox=dict(boxstyle="round,pad=0.30", fc="#F0FDFA", ec=teal, lw=0.7))
 
-    # Panel C: Leak-Free Empirical Anderson's Theorem Test on REAL Humans (M=1 vs M=2 vs M=3)
+    # Panel C: leak-free Anderson ceiling test (M=1 vs M=2 vs M=3)
     ax = axes[2]
     cats = (
         ["Le Heron\n(N=39)", "Contreras-H.\n(N=29)", "Pooled Humans\n(N=68)"]

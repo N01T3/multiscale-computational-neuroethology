@@ -1,4 +1,4 @@
-﻿"""
+"""
 ULTRA-HD (300 DPI) Zero-Visual-Crowding Neuroimaging & Multi-Scale Figure Suite (Portuguese Academic Norm)
 ==========================================================================================================
 Generates 4 spacious, publication-grade 300 DPI figures from scratch/gpu_frontier_results.json &
@@ -85,7 +85,7 @@ def build_ultrahd_116_volumes(parcel_pre, parcel_post, parcel_diff):
                 raw[pau_d == (j + 1)] = float(vals_116[100 + j])
         img_raw = nib.Nifti1Image(raw, aff)
         if cort_only:
-            # Smooth cortical field slightly inside cortical ribbon for silky surface projection!
+            # Light smoothing inside cortical ribbon for surface projection
             c_mask = (sch_d > 0).astype(np.float32)
             c_den = image.smooth_img(nib.Nifti1Image(c_mask, aff), fwhm=3.5).get_fdata()
             c_num = image.smooth_img(img_raw, fwhm=3.5).get_fdata()
@@ -98,7 +98,7 @@ def build_ultrahd_116_volumes(parcel_pre, parcel_post, parcel_diff):
         valid = union_mask & (sm_den_2mm > 0.15)
         out[valid] = (sm_num[valid] / sm_den_2mm[valid]).astype(np.float32)
         vol_2mm = nib.Nifti1Image(out, aff)
-        # Upsample smoothly onto 1 mm Ultra-HD ICBM152 grid for razor-sharp MRI slices!
+        # Upsample onto 1 mm ICBM152 grid
         return image.resample_to_img(vol_2mm, mni_1mm, interpolation="continuous", force_resample=True, copy_header=True)
 
     return (
@@ -162,7 +162,7 @@ def render_fig7_cortical_surface(report, arrs, dest_path):
             cmap="RdBu_r", symmetric_cbar=True, vmax=vmax, threshold=0.04,
             colorbar=False, bg_on_data=True, axes=ax, engine="matplotlib"
         )
-        # Clean centered title & subtle interpretive subtitle cleanly above each 3D brain (zero overlap!)
+        # Title and subtitle above each cortical surface
         ax.set_title(f"{ttl}\n", fontsize=11.6, fontweight="bold", pad=2, color="#0F172A")
         ax.text2D(0.5, 0.995, sub, transform=ax.transAxes, ha="center", va="top", fontsize=8.3, color="#334155")
 
@@ -225,7 +225,7 @@ def render_fig8_subcortical_and_circuits(report, arrs, dest_path):
         )
         ax_v.set_title(ttl, fontsize=9.8, fontweight="bold", pad=10, color="#0F172A")
 
-    # Anatomically corrected 13-system quantitative matrix (exact Pauli-16 grouping!)
+    # 13-system quantitative matrix (Pauli-16 grouping)
     circuit_order = [
         ("Sub_Striatum_Reward",   "Estriado (NAC, Ca, Pu)",              "RPE + antecipação + fluência motora → maior aproximação e retenção"),
         ("Sub_Midbrain_DA",       "Mesencéfalo DA (VTA, SNc, PBP)",      "Disparos dopaminérgicos fásicos em pistas preditivas e domínio tático"),
@@ -312,7 +312,7 @@ def render_fig9_adex_and_meso(report, arrs, dest_path):
     gs = gridspec.GridSpec(2, 2, hspace=0.40, wspace=0.28, left=0.095, right=0.965, top=0.892, bottom=0.075)
     col_pre, col_post, col_teal, col_amber = "#D55E00", "#0072B2", "#009E73", "#E69F00"
 
-    # Separate pyramidal (_E) and subcortical populations — 100% consistent between Fig 9A rasters & Fig 9B bars (resolves C1!)
+    # Separate pyramidal (_E) and subcortical populations (consistent across A and B)
     hub_order = ["VTA_DA", "LHb", "VS_D1", "VS_D2", "vmPFC_E", "dlPFC_E", "aINS_dACC_E", "aHPC_E"]
     hub_labels = ["VTA/SNc\n(DA)", "LHb\n(RMTg)", "VS D1\n(Go)", "VS D2\n(NoGo)", "vmPFC\n(Pir. E)", "dlPFC\n(Pir. E)", "aINS/dACC\n(Pir. E)", "aHPC\n(Pir. E)"]
 
@@ -444,7 +444,7 @@ def render_fig10_survival_convergence_ablation_sensitivity(report, arrs, dest_pa
     med_neuro_str = ">60" if ret["c_neuro"].get("median_censored_gt60", False) else f"{ret['c_neuro']['median_min']:.0f}"
     axA.step(gm, arrs["km_neuro_surv"] * 100, where="post", color=col_teal, lw=2.7,
              label=f"C_NEURO Completo (Med={med_neuro_str} min, Ret30={pt(ret['c_neuro']['ret_30m_pct'], 1)}%, Ret60={pt(ret['c_neuro']['ret_60m_pct'], 1)}%)")
-    # Phenotype bounds inside C_NEURO showing neurodiversity in retention!
+    # Phenotype retention bounds inside C_NEURO
     axA.step(gm, arrs["km_pheno_0_neuro"] * 100, where="post", color="#065F46", lw=1.1, linestyle=":", alpha=0.85, label="C_NEURO: Reward-Seeking (topo)")
     axA.step(gm, arrs["km_pheno_3_neuro"] * 100, where="post", color="#991B1B", lw=1.2, linestyle=":", alpha=0.90, label="C_NEURO: Sensory-Orthogonal (base)")
     axA.axhline(50.0, color="#64748B", lw=0.9, linestyle="-.")
@@ -497,7 +497,7 @@ def render_fig10_survival_convergence_ablation_sensitivity(report, arrs, dest_pa
         axB.text(v + h + max_x * 0.02, bar.get_y() + bar.get_height() / 2, pt(v, 2, True), va="center", fontsize=8.2, fontweight="bold", color="#0F172A")
     axB.legend(frameon=True, facecolor="white", fontsize=8.0, loc="lower right")
 
-    # Panel C: Ablação Fatorial em 6 Braços (N = 10.000 — isolando CSV Empírico Puro!)
+    # Panel C: 6-arm factorial ablation (N = 10,000)
     axC = fig.add_subplot(gs[1, 0])
     arms = [
         ("Sham A'\n(Nulo)", l2["sham_control"]["approach_a_prime_pct"], "#94A3B8"),

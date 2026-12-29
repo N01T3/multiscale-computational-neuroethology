@@ -1,4 +1,4 @@
-﻿"""
+"""
 R5 Hardening & Frontier Extensions Engine (GPU CUDA 12.8 + Brian 2 v2.10.1)
 ===========================================================================
 Resolves ALL four solvable methodological limitations identified in peer review:
@@ -59,9 +59,7 @@ def pt(v, dec=2, signed=False):
     return fmt.replace(".", ",")
 
 
-# ======================================================================================
-# EXPERIMENT R5-1: COUPLED NETWORK CROSS-VALIDATION (BRIAN 2 v2.10.1 vs CUDA PYTORCH)
-# ======================================================================================
+# Experiment r5-1: coupled network cross-validation (brian 2 v2.10.1 vs cuda pytorch)
 def run_r5_coupled_network_brian2_validation():
     """
     Validates a full 1,000-neuron coupled conductance-based AdEx network (32,000 synapses,
@@ -144,14 +142,14 @@ def run_r5_coupled_network_brian2_validation():
                 post_inh_list.append(np.full(k_in, dst, dtype=np.int32))
                 w_inh_list.append(np.full(k_in, w_nS, dtype=np.float32))
 
-    # Exact 32 synapses per neuron (total = 32,000):
+    # 32 incoming synapses per neuron (32,000 total):
     # Cort_E: 24 Cort_E -> Cort_E (exc) + 8 Cort_I -> Cort_E (inh)
     add_proj(s_ce, s_ce, 24, 0.14, exc=True, plastic=False)
     add_proj(s_ci, s_ce,  8, 0.65, exc=False)
     # Cort_I: 24 Cort_E -> Cort_I (exc) + 8 Cort_I -> Cort_I (inh)
     add_proj(s_ce, s_ci, 24, 0.22, exc=True, plastic=False)
     add_proj(s_ci, s_ci,  8, 0.45, exc=False)
-    # VS_D1: 8 Cort_E -> VS_D1 (PLASTIC exc = 2,000 edges!) + 16 Cort_E -> VS_D1 (fixed exc) + 8 VS_D2 -> VS_D1 (inh)
+    # VS_D1: 8 Cort_E -> VS_D1 (plastic exc, 2,000 edges) + 16 fixed exc + 8 VS_D2 -> VS_D1 (inh)
     add_proj(s_ce, s_d1,  8, 0.28, exc=True, plastic=True)
     add_proj(s_ce, s_d1, 16, 0.14, exc=True, plastic=False)
     add_proj(s_d2, s_d1,  8, 0.55, exc=False)
@@ -169,7 +167,7 @@ def run_r5_coupled_network_brian2_validation():
 
     assert len(pre_exc) + len(pre_inh) == 32000
     assert int(np.sum(is_plastic)) == 2000
-    # Programmatic Dale's Law verification:
+    # Verify Dale's law
     assert np.all(pre_exc < n_ce), "Dale's Law violation: excitatory synapse from inhibitory source!"
     assert np.all(pre_inh >= n_ce), "Dale's Law violation: inhibitory synapse from excitatory source!"
 
@@ -183,7 +181,7 @@ def run_r5_coupled_network_brian2_validation():
         d_cur = (1.0 - alpha_da) * d_cur + alpha_da * float(da_drive[k])
         D_da[k] = d_cur
 
-    # --- 1) RUN CUDA PYTORCH COUPLED NETWORK (EXACT LEVEL 1 SOLVER STRUCTURE) ---
+    # 1) CUDA PyTorch coupled network
     dev = DEVICE
     V = torch.tensor(E_L, device=dev)
     w_ad = torch.zeros(N, device=dev)
@@ -283,7 +281,7 @@ def run_r5_coupled_network_brian2_validation():
     dw_pct_cuda = float(((t_we[t_pl_idx] - w0_pl) / w0_pl).mean().item() * 100.0)
     vmean_cuda = (v_sum_cuda / n_steps).cpu().numpy()
 
-    # --- 2) RUN IDENTICAL COUPLED NETWORK IN BRIAN 2 v2.10.1 (EXACT SAME ADJACENCY & EQUATIONS) ---
+    # 2) Brian 2 reference coupled network (identical adjacency and equations)
     from brian2 import TimedArray, network_operation
     da_ta = TimedArray(D_da, dt=0.5 * ms)
 
@@ -427,9 +425,7 @@ def run_r5_coupled_network_brian2_validation():
     return out
 
 
-# ======================================================================================
-# EXPERIMENT R5-2: CLOSED-LOOP 60-MIN MULTI-POLICY ACTIVE INFERENCE B(pi) + q_ux SWEEP
-# ======================================================================================
+# Experiment r5-2: closed-loop 60-min multi-policy active inference b(pi) + q_ux sweep
 def run_r5_closed_loop_active_inference_60min(metrics, n_agents=10000):
     """
     Eliminates THREE limitations simultaneously:
@@ -554,7 +550,7 @@ def run_r5_closed_loop_active_inference_60min(metrics, n_agents=10000):
             # Sticky Markov transition: 0.35 persistence + 0.65 empirical stationary pull
             B_engage = 0.35 * torch.eye(4, device=DEVICE, dtype=torch.float32) + 0.65 * stat_vec.unsqueeze(1).expand(4, 4)
 
-            # Online dynamic state variables over 60 REAL simulated minutes
+            # Dynamic state variables over 60 simulated minutes
             V = torch.zeros(n_agents, device=DEVICE)
             G_go = torch.full((n_agents,), 0.5, device=DEVICE)
             N_ng = torch.full((n_agents,), 0.5, device=DEVICE)
@@ -617,7 +613,7 @@ def run_r5_closed_loop_active_inference_60min(metrics, n_agents=10000):
                 post = prior_s * A[obs_m]
                 Q_s = post / post.sum(dim=1, keepdim=True).clamp(min=1e-9)
 
-                # EXPLICIT 2-POLICY ACTIVE INFERENCE: evaluate G(pi_engage) vs G(pi_withdraw)!
+                # Two-policy Active Inference: evaluate G(pi_engage) vs G(pi_withdraw)
                 Q_s_eng = torch.matmul(Q_s, B_engage.T)
                 Q_o_eng = torch.matmul(Q_s_eng, A.T).clamp(min=1e-9)
                 G_eng = (Q_o_eng * (torch.log(Q_o_eng) - torch.log(P_o))).sum(dim=1) + torch.matmul(Q_s_eng, H_s)
@@ -627,7 +623,7 @@ def run_r5_closed_loop_active_inference_60min(metrics, n_agents=10000):
                 G_wd = (Q_o_wd * (torch.log(Q_o_wd) - torch.log(P_o))).sum(dim=1) + torch.matmul(Q_s_wd, H_s)
 
                 # Free-energy advantage of engaging vs withdrawing: delta_G = G(pi_engage) - G(pi_withdraw)
-                # Negative delta_G favors engaging; positive delta_G favors withdrawing!
+                # Negative delta_G favors engaging; positive favors withdrawing
                 delta_G = G_eng - G_wd
                 # Pure Active Inference posterior policy probability P(pi_engage) = softmax(-beta_G * G)
                 p_eng_ai = torch.sigmoid(-2.5 * delta_G)
@@ -744,9 +740,7 @@ def run_r5_closed_loop_active_inference_60min(metrics, n_agents=10000):
     return out, surv_curves
 
 
-# ======================================================================================
-# EXPERIMENT R5-3: NON-CIRCULAR PROOF OF FIXED-DESIGN CEILING (ANDERSON 1955) vs ADAPTIVE
-# ======================================================================================
+# Experiment r5-3: non-circular proof of fixed-design ceiling (anderson 1955) vs adaptive
 def run_r5_anderson_ceiling_pareto_proof(n_agents=10000):
     """
     Non-circular proof & numerical verification of Theorem 1 (Fixed-Design Upper Bound under
@@ -796,7 +790,7 @@ def run_r5_anderson_ceiling_pareto_proof(n_agents=10000):
     best_overload_pct = float(overload_curve[best_idx])
     fixed_tail_pct = round(100.0 - best_eng_pct, 2)
 
-    # Counterfactual Adaptive Personalization (breaking the fixed-design ceiling!)
+    # Adaptive personalization (M symmetric presets and continuous controller)
     # M optimal symmetric presets placed at quantiles of N(0,1), plus continuous adaptive controller
     adaptive_results = []
     # M = 1 (Fixed Optimum)
@@ -875,9 +869,7 @@ def run_r5_anderson_ceiling_pareto_proof(n_agents=10000):
     }
 
 
-# ======================================================================================
-# RENDER HIGH-RESOLUTION 300 DPI FIGURE 11 (PORTUGUESE ACADEMIC NORM)
-# ======================================================================================
+# Render high-resolution 300 dpi figure 11 (portuguese academic norm)
 def render_fig11_closedloop_anderson(r5_data, surv_curves, pareto_arrs, dest_path):
     fig = plt.figure(figsize=(16.5, 11.6), facecolor="white")
     gs = gridspec.GridSpec(2, 2, hspace=0.34, wspace=0.26, left=0.065, right=0.965, top=0.905, bottom=0.07)
@@ -892,7 +884,7 @@ def render_fig11_closedloop_anderson(r5_data, surv_curves, pareto_arrs, dest_pat
         ha="center", fontsize=9.5, color="#475569", style="italic"
     )
 
-    # --- PANEL A: Coupled Network Validation (Brian 2 vs CUDA PyTorch) ---
+    # Panel A: coupled network validation (Brian 2 vs CUDA)
     axA = fig.add_subplot(gs[0, 0])
     b2 = r5_data["r5_1_brian2_coupled_network"]
     labels_a = ["Cort_E\n(Hz)", "Cort_I\n(Hz)", "VS_D1\n(Hz)", "VS_D2\n(Hz)", "STDP Δw\n(%)"]
@@ -920,7 +912,7 @@ def render_fig11_closedloop_anderson(r5_data, surv_curves, pareto_arrs, dest_pat
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#F0FDFA", edgecolor="#0B6E69", lw=0.8)
     )
 
-    # --- PANEL B: Closed-Loop 60-Min Active Inference B(pi) + Continuous q_ux Dose-Response ---
+    # Panel B: closed-loop 60-min Active Inference and q_ux sweep
     axB = fig.add_subplot(gs[0, 1])
     cl = r5_data["r5_2_closed_loop_active_inference_60m"]
     grid_m = np.arange(0, 61)
@@ -949,7 +941,7 @@ def render_fig11_closedloop_anderson(r5_data, surv_curves, pareto_arrs, dest_pat
         bbox=dict(boxstyle="round,pad=0.38", facecolor="#FEFCE8", edgecolor="#CA8A04", lw=0.8)
     )
 
-    # --- PANEL C: Non-Circular Verification of Fixed-Design Ceiling (Anderson 1955) ---
+    # Panel C: fixed-design ceiling (Anderson 1955)
     axC = fig.add_subplot(gs[1, 0])
     an = r5_data["r5_3_anderson_ceiling_proof"]
     tg = pareto_arrs["theta_grid"]
@@ -974,7 +966,7 @@ def render_fig11_closedloop_anderson(r5_data, surv_curves, pareto_arrs, dest_pat
     axC.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=7.5, loc="lower center")
     axC.grid(True, linestyle="--", alpha=0.35)
 
-    # --- PANEL D: Breaking the Ceiling via Adaptive Personalization ---
+    # Panel D: adaptive personalization coverage
     axD = fig.add_subplot(gs[1, 1])
     ad_list = an["adaptive_comparison"]
     ad_labels = [

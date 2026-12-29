@@ -1,54 +1,161 @@
-# Multi-Scale Computational Neuroethology Framework: Open Replication & External Contract Package
+<div align="center">
 
-This repository contains the self-contained simulation, mechanistic validation, figure-rendering, and domain-agnostic counterfactual evaluation code accompanying the preprint:
+# Multi-Scale Computational Neuroethology Framework
+
+**Counterfactual evaluation of ecological contingencies — from dopaminergic synaptic plasticity to closed-loop Active Inference patch-leaving under phenotypic heterogeneity**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-0B6E69.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-0F2942.svg)](requirements.txt)
+[![PyTorch 2.11](https://img.shields.io/badge/PyTorch-2.11.0-EE4C2C.svg)](requirements.txt)
+[![Brian 2](https://img.shields.io/badge/Brian%202-2.10.1-3B82F6.svg)](requirements.txt)
+[![Nilearn](https://img.shields.io/badge/Nilearn-0.14.1-0B6E69.svg)](requirements.txt)
+[![Reproducibility](https://img.shields.io/badge/Integrity-SHA--256%20Verified-16A34A.svg)](SHA256SUMS.txt)
+
+Matheus Pavan Penaquine Ferracioli<sup>1,*</sup> &nbsp;·&nbsp; Davi Augusto Portela Silva<sup>1</sup>
+
+<sub><sup>1</sup> Co-first authors (equal contribution) &nbsp;·&nbsp; <sup>*</sup> Correspondence: <a href="mailto:matheus-pavan@live.com">matheus-pavan@live.com</a></sub>
+
+</div>
+
+---
+
+## Overview
+
+This repository provides the self-contained simulation engine, mechanistic validation suite, retrospective human foraging benchmark, figure-rendering pipeline, and domain-agnostic external-project CLI accompanying the preprint:
 
 > **A Multi-Scale Computational Neuroethology Framework for Counterfactual Evaluation of Ecological Contingencies: From Dopaminergic Synaptic Plasticity to Active Inference Patch-Leaving under Phenotypic Heterogeneity**
-> Matheus Pavan Penaquine Ferracioli and Davi Augusto Portela Silva (co-first authors; cited as Pavan & Portela)
+> *Pavan & Portela (2026)* — Preprint submitted separately to bioRxiv.
 
-## 1. Environment Setup
+This deposit archives **source code, CLI tooling, and frozen numerical artifacts only** (no manuscript PDF or LaTeX sources).
 
-Install Python 3.12+ and pinned dependencies (CUDA 12.8 optional; CPU fallback is supported automatically):
+---
+
+## Architecture
+
+No single model resolves spiking synaptic plasticity, strategic patch-leaving, and whole-brain hemodynamics simultaneously. The framework runs **four parallel forward models** under paired **Common Random Numbers (CRN)**, flanked by numerical verification against `Brian 2`, negative `Sham` controls, objective-only ablation, and a formal proof of fixed-parameter coverage ceilings via **Anderson's Theorem (1955)**:
+
+```mermaid
+flowchart LR
+    A["Reference Arena /<br/>External 4-Var Contract<br/>(u_unfair, p_eq, c_stab, q_ux)"] --> B["Shared CRN<br/>Event Stream"]
+    B --> L1["Level 1 · Microcircuit<br/>AdEx 10k neurons · 320k synapses<br/>3-factor DA STDP (CUDA)"]
+    B --> L2["Level 2 · Mesoscopic<br/>Closed-loop Active Inference B(π)<br/>+ OpAL + 60-min survival"]
+    B --> L3["Level 3 · Macroscopic<br/>116-ROI connectome<br/>3T Balloon–Windkessel BOLD"]
+    A --> L4["Level 4 · Population<br/>Paired N=10,000 surrogate<br/>SDT / PENS acceptance"]
+    L1 -.-> V1["Brian 2 Cross-Validation<br/>(single cell & coupled network)"]
+    L2 -.-> V2["Human Benchmark (N=68)<br/>& Anderson (1955) Ceiling"]
+    L3 -.-> V3["2×2 Double Dissociation<br/>aINS vs. dACC"]
+```
+
+| Scale | Model & Scope | Key Implementation |
+| :--- | :--- | :--- |
+| **Level 1** | Conductance-based AdEx striatal–midbrain microcircuit (`10,000` neurons, `320,000` synapses, strict Dale's law 80/20 E–I, three-factor dopaminergic STDP), cross-validated against `Brian 2` (`r = 0.9999`) | `scripts/gpu_multiscale_neuro_engine.py` |
+| **Level 2A / 2B** | Opponent Actor Learning (*OpAL*), expectile RL, and 60-min closed-loop multi-policy Active Inference `B(π)` patch-leaving (`N = 10,000` paired agents) with Cox/Kaplan–Meier survival & 6-arm ablation | `scripts/gpu_retention_survival_module.py`<br>`scripts/gpu_closedloop_anderson_validation.py` |
+| **Level 3** | 116-ROI human connectome (`Schaefer-2018` + `Pauli-2018`) with 3T nonlinear *Balloon–Windkessel* hemodynamics (`N = 1,000`) and 2×2 `aINS` / `dACC` functional double dissociation | `scripts/gpu_multiscale_neuro_engine.py`<br>`scripts/gpu_mechanistic_validation_suite.py` |
+| **External CLI** | Domain-agnostic 4-variable `(u_unfair, p_eq, c_stab, q_ux)` counterfactual triage screen with `Sham` control, `q_ux` ablation, Anderson ceiling, and `GO / NO-GO` verdict | `scripts/run_external_contract.py` |
+| **Empirical Benchmark** | Leak-free 5-fold subject-grouped CV on two public human patch-foraging cohorts (`N = 68` participants, `5,611` decisions; upstream CSVs fetched on demand) | `scripts/empirical_human_foraging_benchmark.py` |
+| **Verification** | Automated CPU integrity audit (SHA-256 manifest, syntax, zero local-path leaks, frozen numerical invariants, CLI smoke test) | `scripts/verify_reproducibility.py` |
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Runtime** | Python `3.12+` · CUDA `12.8` (optional; automatic CPU fallback for verification & CLI) |
+| **Neural & Biophysical Simulation** | `torch==2.11.0` (batched GPU AdEx, sparse CSR, CRN) · `brian2==2.10.1` (cross-validation reference) |
+| **Neuroimaging & Atlases** | `nilearn==0.14.1` · `nibabel>=5.2.0` (`Schaefer-2018`, `Pauli-2017/CIT168`, `fsaverage6`, `ICBM152 1 mm`) |
+| **Numerics & Statistics** | `numpy>=1.26.4` · `scipy>=1.13.0` (paired tests, bootstrap CIs, survival & power analyses) |
+| **Visualization** | `matplotlib>=3.9.0` (publication-grade high-DPI figure pipelines) |
+| **Integrity & Citation** | `SHA256SUMS.txt` · `CITATION.cff` (CFF 1.2.0) · `.zenodo.json` (InvenioRDM / Zenodo) · MIT License |
+
+> **Reference Hardware:** GPU benchmarks were run on an **NVIDIA GeForce RTX 4050** (`6,140 MiB` VRAM, `CUDA 12.8`) under master seed `SEED_MASTER = 20261227` (`~29 min` total GPU runtime across all modules, plus `~15 s` CPU for the empirical human benchmark).
+
+---
+
+## Repository Structure
+
+```text
+.
+├── data/                                      # Frozen derived verification artifacts
+│   ├── closedloop_anderson_arrays.npz
+│   ├── closedloop_anderson_results.json
+│   ├── empirical_human_foraging_results.json
+│   ├── gpu_multiscale_arrays.npz
+│   ├── gpu_multiscale_results.json
+│   ├── mechanistic_validation_results.json
+│   ├── scientific_metrics_10k.csv
+│   └── scientific_report_10k.txt
+├── scripts/
+│   ├── verify_reproducibility.py              # Automated CPU integrity & invariant checker
+│   ├── run_external_contract.py               # Domain-agnostic 4-variable triage CLI
+│   ├── example_contract.json                  # Sample baseline vs. candidate config
+│   ├── gpu_multiscale_neuro_engine.py         # Brian 2 validation + Levels 1, 2A, 3
+│   ├── gpu_retention_survival_module.py       # Survival analysis, 6-arm ablation, 5×5 sweep
+│   ├── gpu_closedloop_anderson_validation.py  # Coupled-network check, B(π) loop, Anderson proof
+│   ├── gpu_mechanistic_validation_suite.py    # Rival models, aINS/dACC dissociation, power
+│   ├── empirical_human_foraging_benchmark.py  # Public human cohorts (N=68, 5,611 trials)
+│   ├── render_biorxiv_figures_en.py           # Preprint Figures 1–7 renderer (EN)
+│   └── render_highres_figures.py              # High-resolution figure renderer (PT)
+├── CITATION.cff                               # Machine-readable citation metadata
+├── LICENSE                                    # MIT License
+├── requirements.txt                           # Pinned Python dependencies
+├── SHA256SUMS.txt                             # File integrity checksum manifest
+└── .zenodo.json                               # Automated Zenodo archival metadata
+```
+
+---
+
+## Quick Start
+
+### 1. Environment Setup
 
 ```bash
-python -m venv .venv
-# Linux / macOS:
-source .venv/bin/activate
-# Windows PowerShell:
-# .\.venv\Scripts\Activate.ps1
+git clone https://github.com/N01T3/multiscale-computational-neuroethology.git
+cd multiscale-computational-neuroethology
 
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-> **Note on Anatomical Atlases:** On first figure-rendering run, `nilearn` automatically downloads public anatomical templates (`Schaefer-2018`, `Pauli-2017/CIT168`, `fsaverage6`, `ICBM152 1 mm`). Internet access is required once to populate the local `nilearn_data` cache.
+> **Note:** On the first figure-rendering run, `nilearn` automatically downloads public anatomical templates into the local `nilearn_data` cache (internet access required once).
 
-## 2. Automated Integrity & Reproducibility Check (<10 s, CPU)
-
-Verify all SHA-256 checksums, Python syntax compilation, zero private-path leaks, frozen numerical invariants across all four JSON datasets (including the N=68 empirical human benchmark), and the external-project screening CLI in a single command:
+### 2. Verify Integrity (< 10 s, CPU)
 
 ```bash
 python scripts/verify_reproducibility.py
 ```
 
-## 3. Applying the Methodology to Your Own Project (Domain-Agnostic CLI)
+Checks all SHA-256 checksums in `SHA256SUMS.txt`, syntax compilation of every script, zero private-path leaks, numerical invariants across all four frozen JSON datasets, and end-to-end execution of the external-project CLI.
 
-Edit `scripts/example_contract.json` with your project's four normalized variables `(u_unfair, p_eq, c_stab, q_ux)` for `baseline` vs. `candidate` and execute:
+### 3. Screen Your Own Project (No Arena Required)
+
+Edit `scripts/example_contract.json` with your system's normalized metrics `(u_unfair, p_eq, c_stab, q_ux)` for `baseline` vs. `candidate`, then run:
 
 ```bash
-python scripts/run_external_contract.py --config scripts/example_contract.json --out ./contract_report.json
+python scripts/run_external_contract.py \
+  --config scripts/example_contract.json \
+  --out ./contract_report.json
 ```
 
-The CPU CLI runs a first-pass structural screen using the default Level 2B 60-minute Active Inference `B(pi)` + `OpAL` survival model (`RMST` and `IRR`), an independent-seed negative `Sham` control, an objective-only ablation holding `q_ux` at baseline, and the Anderson (1955) phenotypic coverage boundary, outputting a `GO / NO-GO` triage report. Full cross-scale auditing (Levels 1-3 and sensitivity sweeps) uses the GPU scripts in Section 4.
+Outputs a structured JSON triage report covering the closed-loop 60-min Active Inference `B(π)` + *OpAL* survival contrast (`RMST`, `IRR`), an independent-seed negative `Sham` control, an objective-only ablation holding `q_ux` at baseline, the Anderson (1955) phenotypic coverage bound, and a `GO_FOR_HUMAN_VALIDATION` / `NO-GO` verdict.
 
-## 4. Reproducing Figures 1-7, Empirical Human Benchmark, and Full GPU Simulations
+---
 
-### Linux / macOS (`bash`)
+## Full Reproduction
+
+### Re-render Figures from Frozen `data/`
+
 ```bash
-# Re-render all English preprint Figures 1-7 from frozen data/:
 python scripts/render_biorxiv_figures_en.py
 python scripts/gpu_mechanistic_validation_suite.py --replot-only
 python scripts/empirical_human_foraging_benchmark.py --replot-only
+```
 
-# Or re-run all GPU simulations + upstream human foraging benchmark from scratch:
+### Re-run All Simulations from Scratch
+
+**Linux / macOS (`bash`):**
+```bash
 export GENESIS_PAPER_OUT_DIR="./outputs"
 python -u scripts/gpu_multiscale_neuro_engine.py
 python -u scripts/gpu_retention_survival_module.py
@@ -57,7 +164,7 @@ python -u scripts/gpu_mechanistic_validation_suite.py
 python -u scripts/empirical_human_foraging_benchmark.py
 ```
 
-### Windows (`PowerShell`)
+**Windows (`PowerShell`):**
 ```powershell
 $env:GENESIS_PAPER_OUT_DIR = ".\outputs"
 python -u scripts\gpu_multiscale_neuro_engine.py
@@ -67,8 +174,12 @@ python -u scripts\gpu_mechanistic_validation_suite.py
 python -u scripts\empirical_human_foraging_benchmark.py
 ```
 
-## 5. Citation & Licensing
+---
 
-- **License:** MIT (`LICENSE`).
-- **Citation metadata:** machine-readable in `CITATION.cff` and `.zenodo.json`.
-- **Operational Support:** Supported with operational and computational infrastructure resources by D Leone Solutions (independent research; no employment relationship).
+## Versioning & Citation
+
+Releases follow semantic versioning (`v1.0.0`, `v1.0.1`, ...), with each GitHub release automatically archived on **Zenodo** (immutable **Version DOI** + rolling **Concept DOI**). Machine-readable citation details are provided in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json).
+
+- **Authors:** Matheus Pavan Penaquine Ferracioli ([ORCID 0009-0006-4123-3419](https://orcid.org/0009-0006-4123-3419)) and Davi Augusto Portela Silva ([ORCID 0009-0004-8787-1227](https://orcid.org/0009-0004-8787-1227)) — co-first authors.
+- **License:** [MIT License](LICENSE).
+- **Funding & Operational Support:** D Leone Solutions (no role in study design, execution, analysis, or interpretation).

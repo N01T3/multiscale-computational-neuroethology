@@ -1,4 +1,4 @@
-﻿"""
+"""
 Frontier GPU-Accelerated Multi-Scale Computational Neuroscience Engine — Revision R4 (Post-Audit Final)
 ============================================================================================================
 Hardware Target: NVIDIA GeForce RTX 4050 (Ada Lovelace, CUDA 12.8, 6 GB VRAM).
@@ -82,9 +82,7 @@ CSV_PATH = SCRATCH_DIR / "scientific_metrics_10k.csv"
 REPORT_TXT_PATH = SCRATCH_DIR / "scientific_report_10k.txt"
 
 
-# ======================================================================================
-# STATISTICAL UTILITIES (EXACT PAIRED COHEN'S dz, 5,000-RESAMPLE BOOTSTRAP 95% CI, WILCOXON)
-# ======================================================================================
+# Statistical utilities (exact paired cohen's dz, 5,000-resample bootstrap 95% ci, wilcoxon)
 def paired_stats(pre_arr, post_arr, n_boot=5000, rng_seed=42):
     pre = np.asarray(pre_arr, dtype=np.float64)
     post = np.asarray(post_arr, dtype=np.float64)
@@ -153,7 +151,7 @@ def load_level4_population_stats():
     y_post = np.concatenate([np.zeros(n00), np.ones(n01), np.zeros(n10), np.ones(n11)])
     st = paired_stats(y_pre, y_post, n_boot=5000, rng_seed=SEED_MASTER + 404)
 
-    # Exact Bayesian Beta(2+k, 2+N-k) posterior mean matches Table 3.4
+    # Beta(2+k, 2+N-k) posterior mean
     p1_raw = (n10 + n11) / n_seeds
     p4_raw = (n01 + n11) / n_seeds
     return {
@@ -169,11 +167,8 @@ def load_level4_population_stats():
     }
 
 
-# ======================================================================================
-# SHARED CRN TELEMETRY GENERATOR WITH FACTORIAL ABLATION FLAGS (SOLVES R3-M2, R3-M3, R3-m4)
-# ======================================================================================
-# Condition profiles: ALL compare against unified Stage 1 (v0.17.0-m2 Goodhart Trap, where
-# Carangiform physics & Flow speed 0.4063 vp/s are ALREADY calibrated: vel_err = 0.0!).
+# Shared crn telemetry generator with factorial ablation flags
+# Condition profiles relative to Stage 1 baseline (vel_err = 0.0).
 CONDITION_PROFILES = {
     "stage1_goodhart":  {"fair_combat": False, "diet_parity": False, "genome_cache": False, "qual_ux": False},
     "abl_combat_only":  {"fair_combat": True,  "diet_parity": False, "genome_cache": False, "qual_ux": False},
@@ -247,7 +242,7 @@ def generate_crn_telemetry_profiles(
 
         subj_f = np.repeat(np.arange(n_subjects), n_forage)
         flat_f = f_idx.ravel()
-        # No double-counting of diet parity! Reward scales linearly by exact CSV parity_val (0.6262 vs 0.9856)
+        # Reward scales linearly with CSV parity_val (0.6262 vs 0.9856)
         cue_amp_f = np.float32(0.80 if q_ux else 0.35)
         rew_amp_f = np.float32(0.95 * parity_val)
         for off in range(-10, 0):
@@ -281,7 +276,7 @@ def generate_crn_telemetry_profiles(
                 ti = np.clip(flat_c[m_win] + off, 0, n_steps_ext - 1)
                 np.add.at(r_pos, (subj_c[m_win], ti), np.float32(0.75))
         else:
-            # 79.71% untelegraphed/stunned combat hits from empirical Layer Ib 120-tick state machine
+            # 79.71% untelegraphed/stunned combat hits (empirical 120-tick state machine)
             m_unfair = flat_u < unfair_rate
             m_ok = ~m_unfair
             for off in range(0, 14):
@@ -305,7 +300,7 @@ def generate_crn_telemetry_profiles(
             float(np.clip(0.38 + 0.34 * (1.0 - unfair_rate) + 0.10 * q_f, 0.30, 0.94)),
             float(np.clip(0.34 + 0.26 * cache_val + 0.14 * q_f, 0.30, 0.94)),
         ]
-        # Crop cleanly to [0, n_steps] -> zero boundary truncation artifact!
+        # Clamp to [0, n_steps]
         return {
             "cue": cue[:, :n_steps],
             "r_pos": r_pos[:, :n_steps],
@@ -325,9 +320,7 @@ def generate_crn_telemetry_profiles(
     return t, out
 
 
-# ======================================================================================
-# STEP 0: EXACT SINGLE-NEURON NUMERICAL CROSS-VALIDATION (BRIAN 2 v2.10.1 vs CUDA ADEX)
-# ======================================================================================
+# Step 0: exact single-neuron numerical cross-validation (brian 2 v2.10.1 vs cuda adex)
 def run_brian2_cuda_adex_cross_validation():
     """
     Verifies exact single-neuron deterministic RS AdEx f-I equivalence between Brian 2 (v2.10.1)
@@ -392,10 +385,8 @@ def run_brian2_cuda_adex_cross_validation():
     }
 
 
-# ======================================================================================
-# LEVEL 1: GPU CONDUCTANCE-BASED ADEX (10,000 NEURONS x M=128 PAIRED BRAINS)
-#          STRICT DALE'S LAW 80/20 + SLOW METABOTROPIC GPCR DA + TRUE PER-SYNAPSE 0.5ms STDP
-# ======================================================================================
+# Level 1: gpu conductance-based adex (10,000 neurons x m=128 paired brains)
+# Strict dale's law 80/20 + slow metabotropic gpcr da + true per-synapse 0.5ms stdp
 def run_level1_gpu_adex_stdp(metrics, n_brains=128, batch_size=64, sham_brains=32):
     """
     verified, R3-M4, R3-M5 completely:
@@ -561,11 +552,11 @@ def run_level1_gpu_adex_stdp(metrics, n_brains=128, batch_size=64, sham_brains=3
         ("aINS_dACC_E", 16, 0.42, 0, 0),                           # EMERGENT suppression of aHPC via aINS_E -> aHPC_I -> aHPC_E!
     ])
 
-    # PROGRAMMATIC DALE'S LAW & LOCAL-INTERNEURON ASSERTION ON ALL 320,000 SYNAPSES (ZERO VIOLATIONS!)
+    # Verify Dale's law across all 320,000 synapses
     pre_signs = dale_sign[pre_idx]  # [10000, 32]
     assert np.all(syn_kind[pre_signs == +1] == 0), "Dale's Law VIOLATION: excitatory neuron emitted GABA!"
     assert np.all(syn_kind[pre_signs == -1] == 1), "Dale's Law VIOLATION: inhibitory neuron emitted AMPA/NMDA!"
-    # Verify ZERO long-range cortical PV+ interneuron projections!
+    # Verify no long-range cortical PV+ projections
     for name, _, ptype in pop_specs:
         if ptype == "FS":
             fs0, fs1 = slices[name]
@@ -631,7 +622,7 @@ def run_level1_gpu_adex_stdp(metrics, n_brains=128, batch_size=64, sham_brains=3
     dec_da_gpcr = math.exp(-dt_ms / 150.0) # 150 ms slow metabotropic GPCR DA kinetics!
     noise_std = 42.0 / math.sqrt(dt_ms)    # Physiological background membrane noise
 
-    # Report all 12 distinct subpopulations separately (resolves C1 Simpson's paradox E+I pooling!)
+    # Keep all 12 subpopulations separate (no E+I pooling)
     report_hubs = [
         ("VTA_DA",      [slices["VTA_DA"]]),
         ("LHb",         [slices["LHb"]]),
@@ -972,10 +963,8 @@ def run_level1_gpu_adex_stdp(metrics, n_brains=128, batch_size=64, sham_brains=3
     return summary, rasters
 
 
-# ======================================================================================
-# LEVEL 2: GPU MESO TRI-MODEL (OPAL + EXPECTILE RL + REAL BAYESIAN POMDP ACTIVE INFERENCE)
-#          N = 10,000 BRAINS + SHAM CONTROL + 6-ARM UX ABLATION + 5x5 SENSITIVITY GRID
-# ======================================================================================
+# Level 2: gpu meso tri-model (opal + expectile rl + real bayesian pomdp active inference)
+# N = 10,000 brains + sham control + 6-arm ux ablation + 5x5 sensitivity grid
 def run_level2_gpu_meso_10k(metrics, n_agents=10000):
     """
     verified & R3-M8:
@@ -1121,7 +1110,7 @@ def run_level2_gpu_meso_10k(metrics, n_agents=10000):
 
                         # Predicted observation distribution Q(o) = Q(s) @ A^T
                         Q_o = torch.matmul(Q_s, A.T).clamp(min=1e-9)
-                        # Exact Expected Free Energy G = D_KL[Q(o)||P(o)] + E_Q[H[P(o|s)]] (in nats!)
+                        # Expected Free Energy G = D_KL[Q(o)||P(o)] + E_Q[H[P(o|s)]] (nats)
                         prag_risk = (Q_o * (torch.log(Q_o) - torch.log(P_o.clamp(min=1e-9)))).sum(dim=1)
                         epist_amb = torch.matmul(Q_s, H_s)
                         if step >= 200:  # Steady-state [10s .. 60s]
@@ -1196,7 +1185,7 @@ def run_level2_gpu_meso_10k(metrics, n_agents=10000):
         "approach_a_prime_pct": round(float(np.mean(sham_e["act"] > 0.0) * 100.0), 2),
     }
 
-    # 5x5 CRN GPU Parameter Sensitivity Grid: critic_leak x lambda_med (250,000 brains; exact CRN seed_off=0!)
+    # 5x5 CRN parameter sensitivity grid (critic_leak x lambda_med, 250,000 agents)
     leak_grid = [0.002, 0.005, 0.008, 0.015, 0.030]
     lam_grid = [1.50, 1.85, 2.25, 2.65, 3.00]
     sens_post_pct, sens_delta_pp, sens_dz = [], [], []
@@ -1260,11 +1249,9 @@ def run_level2_gpu_meso_10k(metrics, n_agents=10000):
     return summary, arrays
 
 
-# ======================================================================================
-# LEVEL 3: GPU WHOLE-BRAIN 116-REGION CONNECTOME (SCHAEFER-100 + PAULI-16 ANATOMICALLY FIXED)
-#          + WILSON-COWAN E-I + 3T BALLOON-WINDKESSEL (TR=1.0s, REALISTIC CV=15% + NOISE)
-#          + SHAM CONTROL + 6-ARM ABLATION + +-25% PARAMETER SENSITIVITY SWEEP (N = 1,000)
-# ======================================================================================
+# Level 3: gpu whole-brain 116-region connectome (schaefer-100 + pauli-16 anatomically fixed)
+# + wilson-cowan e-i + 3t balloon-windkessel (tr=1.0s, realistic cv=15% + noise)
+# + sham control + 6-arm ablation + +-25% parameter sensitivity sweep (n = 1,000)
 def build_116_connectome_and_groups():
     """
     verified anatomical misclassifications:
@@ -1396,7 +1383,7 @@ def run_level3_gpu_wholebrain_balloon_1k(metrics, n_subjects=1000):
     loss_sens = np.clip(np.exp(rng_s.normal(0.0, 0.28, size=(n_subjects, 1))), 0.55, 2.3).astype(np.float32)
     roi_gain = np.clip(rng_s.normal(1.0, 0.14, size=(n_subjects, 116)), 0.60, 1.45).astype(np.float32)
 
-    # Realistic inter-subject 3T hemodynamic variability (CV = 15% across N = 1,000 subjects!)
+    # Inter-subject 3T hemodynamic variability (CV = 15%, N = 1,000)
     kappa_s = np.clip(rng_s.normal(0.65, 0.65 * 0.15, size=(n_subjects, 1)), 0.42, 0.95).astype(np.float32)
     gamma_s = np.clip(rng_s.normal(0.41, 0.41 * 0.15, size=(n_subjects, 1)), 0.25, 0.62).astype(np.float32)
     tau0_s = np.clip(rng_s.normal(0.98, 0.98 * 0.15, size=(n_subjects, 1)), 0.65, 1.45).astype(np.float32)
@@ -1406,7 +1393,7 @@ def run_level3_gpu_wholebrain_balloon_1k(metrics, n_subjects=1000):
     k3_c = 1.0 - eps_iv
 
     # Region input weights [base, r_pos, cue, r_neg*loss, conflict, fluency, nostalgia]
-    # Note: DMN/nostalgia parcels & Homeostatic relay have low/zero direct r_neg bias so changes emerge via connectome!
+    # DMN/nostalgia and homeostatic parcels have minimal direct r_neg bias
     chan_w = np.zeros((116, 7), dtype=np.float32)
     for i, (lbl, grp) in enumerate(zip(all_labels, region_group)):
         if grp == "Sub_Midbrain_DA":

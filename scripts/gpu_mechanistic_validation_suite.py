@@ -72,9 +72,7 @@ def load_arena_metrics():
     return rows
 
 
-# ======================================================================================
-# EXPERIMENT 1: 4-MODEL MECHANISTIC RIVAL COMPARISON (N = 10,000 CRN, 60-MIN CLOSED LOOP)
-# ======================================================================================
+# Experiment 1: 4-model mechanistic rival comparison (n = 10,000 crn, 60-min closed loop)
 def run_rival_model_comparison(metrics, n_agents=10000, horizon_min=60):
     print("[Exp 1] Running 4-Model Mechanistic Rival Comparison (N = 10,000 CRN, 60 min)...")
     t0 = time.time()
@@ -258,9 +256,7 @@ def run_rival_model_comparison(metrics, n_agents=10000, horizon_min=60):
     return out
 
 
-# ======================================================================================
-# EXPERIMENT 2: FUNCTIONAL DOUBLE DISSOCIATION OF aINS vs dACC IN 116-ROI 3T CONNECTOME
-# ======================================================================================
+# Experiment 2: functional double dissociation of ains vs dacc in 116-roi 3t connectome
 def run_level3_ains_dacc_dissociation(metrics, n_subjects=1000):
     print(f"[Exp 2] Running Level 3 Functional Double Dissociation aINS vs dACC (N = {n_subjects}, DEVICE={DEVICE})...")
     t0 = time.time()
@@ -469,9 +465,7 @@ def run_level3_ains_dacc_dissociation(metrics, n_subjects=1000):
     return res
 
 
-# ======================================================================================
-# EXPERIMENT 3: MONTE CARLO STATISTICAL POWER ANALYSIS FOR PROSPECTIVE HUMAN TRIAL
-# ======================================================================================
+# Experiment 3: monte carlo statistical power analysis for prospective human trial
 def run_human_trial_power_analysis(n_mc=10000):
     print("[Exp 3] Running Monte Carlo Power Analysis for Prospective Within-Subjects Human Trial...")
     t0 = time.time()
@@ -532,9 +526,7 @@ def run_human_trial_power_analysis(n_mc=10000):
     }
 
 
-# ======================================================================================
-# RENDER 300 DPI FIGURE 6 (ENGLISH, ZERO VISUAL CROWDING)
-# ======================================================================================
+# Render 300 dpi figure 6 (english, zero visual crowding)
 def render_fig6_mechanistic_validation(rival, dissoc, power, dest_path):
     fig = plt.figure(figsize=(18.2, 6.4), dpi=300, facecolor="white")
     fig.suptitle(
