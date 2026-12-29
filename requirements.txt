@@ -1,0 +1,8 @@
+# Pinned Python dependencies for full deterministic reproduction (Python 3.12 / CUDA 12.8 or CPU)
+torch==2.11.0
+brian2==2.10.1
+nilearn==0.14.1
+nibabel>=5.2.0
+numpy>=1.26.4
+scipy>=1.13.0
+matplotlib>=3.9.0

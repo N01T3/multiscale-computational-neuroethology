@@ -1,0 +1,28 @@
+=== GENESIS EVO — HARDENED PAIRED CRN 10000-SEED STUDY (seed=20261227, 4493 ms) ===
+-- LAYER Ia: DETERMINISTIC STRUCTURAL & ANALYTICAL GUARANTEES --
+  Carangiform Head/Tail Ratio       : 1.000 -> 0.080 (exact analytical envelope)
+  Float32 Z-Squash Vol Err [-.18,.34]: mean 2.007% (max 7.687%) -> max 0.000017%
+  Flow Band Capture [0.24..0.48]    : 0.0% -> 100.0% (N=10000 genomes)
+  Tier-1 Abyssal Colossus Leak      : 100.0% -> 0.0% (Y=52.3 vs Y=51.4)
+  Rear-Spike Ambush Deflection      : 0.0% -> 100.0% (8-arg vs 10-arg placement)
+-- LAYER Ib: STOCHASTIC PAIRED CRN 10,000-SEED DISTRIBUTIONS --
+Perceptual Swim Speed              | Pre=  0.8788 ±  0.0450 | Post=  0.4063 ±  0.0433 | Δ=  -0.4725 ± 0.0003 | dz= -32.08 | WZ= -86.70 [vp/s]
+Tier-5 Wild Fauna Share (60b)      | Pre= 43.8125 ± 10.0835 | Post= 88.8889 ±  0.0000 | Δ= +45.0764 ± 0.1976 | dz=  +4.47 | WZ= +86.77 [%]
+Genome SHA-256 384-FIFO Hit        | Pre=  0.0000 ±  0.0000 | Post= 87.5038 ±  0.0249 | Δ= +87.5038 ± 0.0005 | dz=+3516.48 | WZ= +98.92 [%]
+Unique Genomes / 600 Spawns        | Pre=600.0000 ±  0.0000 | Post= 74.9774 ±  0.1493 | Δ=-525.0226 ± 0.0029 | dz=-3516.48 | WZ= -98.92 [count]
+Herbivore-Carnivore Parity         | Pre=  0.6262 ±  0.0220 | Post=  0.9856 ±  0.0110 | Δ=  +0.3594 ± 0.0005 | dz= +14.33 | WZ= +86.60 [0..1]
+4P Co-op Biomass Multiplier        | Pre=  4.0000 ±  0.0000 | Post=  2.5499 ±  0.0339 | Δ=  -1.4501 ± 0.0007 | dz= -42.83 | WZ= -87.17 [x]
+4P Co-op DNA Multiplier            | Pre=  5.6016 ±  0.0829 | Post=  3.8193 ±  0.1285 | Δ=  -1.7823 ± 0.0011 | dz= -32.05 | WZ= -86.80 [x]
+Untelegraphed/Stunned Hit Rate     | Pre= 79.7089 ±  3.2477 | Post=  0.0000 ±  0.0000 | Δ= -79.7089 ± 0.0637 | dz= -24.54 | WZ= -88.81 [%]
+Authoritative Stat/Complexity      | Pre=  0.5390 ±  0.0825 | Post=  0.6095 ±  0.0672 | Δ=  +0.0705 ± 0.0005 | dz=  +2.54 | WZ= +86.65 [pts/c]
+Diet Bites to 100% Bio (exact spawner table): Pre Herb=293.5±9.6 vs Carn=183.6±2.4 | Post Herb=183.6±2.4 vs Carn=183.6±2.4
+Codec GEV1 (N=10000, fullDecodes=10000): min=221 B, med=290 B, p95=303 B, max=309 B | faults=0 | maxDiv=2.508e-03 | TTK=3.59 | tierDom=100.0%
+-- LAYER II: 5-STAGE NEURO-UX & NEURODIVERSITY SURROGATE (λ_med=2.25, σ_lnλ=0.35, τ=0.68) --
+0. Pre-v0.17.0 Raw Baseline      | Comp= 3.01/100 | U=0.043 | P(Acc)=  0.0% [0.00..0.06] | NonAccTail=100.0% | A=0.04 E=0.04 P=0.03 S=0.07
+1. v0.17.0 Phase I (Goodhart)    | Comp=13.22/100 | U=0.186 | P(Acc)=  0.6% [0.43..0.73] | NonAccTail=99.4% | A=0.16 E=0.20 P=0.20 S=0.22
+2. Post-Wave A (Critical)        | Comp=39.57/100 | U=0.485 | P(Acc)= 18.7% [17.98..19.51] | NonAccTail=81.3% | A=0.50 E=0.45 P=0.55 S=0.45
+3. Post-Wave B (Form+Audio)      | Comp=67.11/100 | U=0.708 | P(Acc)= 58.6% [57.59..59.52] | NonAccTail=41.4% | A=0.71 E=0.72 P=0.76 S=0.64
+4. Post-Wave C (v0.17.1-m2)      | Comp=90.98/100 | U=0.902 | P(Acc)= 92.7% [92.17..93.19] | NonAccTail= 7.3% | A=0.90 E=0.90 P=0.91 S=0.90
+2D Sensitivity Grid (N=5000, λ∈[1.5,3.0] × τ∈[0.58,0.78]): Post P(Acc)∈[82.0%..97.4%], ΔP(Acc)∈[+81.8 pp..+95.3 pp]
+200-Draw PENS Weight Perturbation: Post P(Acc)∈[91.5%..92.5%], ΔP(Acc)∈[+91.0 pp..+92.2 pp]
+Stage1->Stage4 Exact Paired Seed Contingency (N=10000): n00=729, n01=9216, n10=0, n11=55

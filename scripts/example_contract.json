@@ -1,0 +1,20 @@
+{
+  "project_name": "Example External Interactive System (Educational Platform)",
+  "n_agents": 5000,
+  "horizon_min": 60,
+  "depletion_rate": 0.012,
+  "sigma_theta": 1.0,
+  "seed": 20261227,
+  "baseline": {
+    "u_unfair": 0.65,
+    "p_eq": 0.58,
+    "c_stab": 0.25,
+    "q_ux": 0.00
+  },
+  "candidate": {
+    "u_unfair": 0.05,
+    "p_eq": 0.94,
+    "c_stab": 0.90,
+    "q_ux": 0.85
+  }
+}

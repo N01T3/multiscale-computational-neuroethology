@@ -1,0 +1,31 @@
+{
+  "upload_type": "software",
+  "title": "Multi-Scale Computational Neuroethology Framework: Simulation Engine, External-Project Contract CLI, and Frozen Verification Data",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Pavan, Matheus",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-4123-3419"
+    },
+    {
+      "name": "Portela, Davi Augusto",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0004-8787-1227"
+    }
+  ],
+  "description": "Open replication code, frozen simulation datasets, figure-rendering scripts, retrospective empirical human foraging benchmark (N = 68 real humans, 5,611 trials from Le Heron et al. 2020 and Contreras-Huerta et al. 2024), SHA-256 verification manifest, and domain-agnostic external-project auditing CLI accompanying the computational neuroethology preprint 'A Multi-Scale Computational Neuroethology Framework for Counterfactual Evaluation of Ecological Contingencies: From Dopaminergic Synaptic Plasticity to Active Inference Patch-Leaving under Phenotypic Heterogeneity' (Pavan & Portela). The package includes: (1) a conductance-based AdEx striatal-midbrain microcircuit (10,000 neurons, 320,000 synapses, three-factor dopaminergic plasticity) cross-validated as a coupled network against Brian 2 (r = 0.9999); (2) a 60-minute closed-loop Active Inference B(pi) + OpAL patch-leaving survival model (N = 10,000 agents) with paired negative Sham controls and Anderson (1955) phenotypic-coverage bounds; (3) a 116-ROI human connectome (Schaefer-2018 + Pauli-2018) with 3T nonlinear Balloon-Windkessel hemodynamics (N = 1,000) and aINS/dACC functional double dissociation; (4) retrospective out-of-sample human patch-leaving benchmark (scripts/empirical_human_foraging_benchmark.py; raw upstream CSVs fetched on demand); and (5) a 4-variable external-project contract CLI (scripts/run_external_contract.py) and automated CPU integrity verifier (scripts/verify_reproducibility.py). This Zenodo software deposit archives source code and frozen derived numerical artifacts only; the manuscript preprint is submitted separately to bioRxiv.",
+  "keywords": [
+    "computational neuroethology",
+    "computational neuroscience",
+    "dopaminergic synaptic plasticity",
+    "active inference",
+    "patch-leaving",
+    "Balloon-Windkessel",
+    "neural heterogeneity",
+    "reproducibility"
+  ],
+  "notes": "Co-first authors (equal contribution): Matheus Pavan Penaquine Ferracioli (ORCID 0009-0006-4123-3419; correspondence: matheus-pavan@live.com) and Davi Augusto Portela Silva (ORCID 0009-0004-8787-1227). Operational and computational infrastructure support provided by D Leone Solutions (independent research; no employment relationship)."
+}

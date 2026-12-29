@@ -1,0 +1,10 @@
+metric_id,label,unit,n,pre_mean,pre_sd,post_mean,post_sd,diff_mean,diff_ci95_half,cohens_dz,wilcoxon_z
+viewport_speed,"Perceptual Swim Speed",vp/s,10000,0.878755,0.045016,0.406301,0.043309,-0.472453,0.000289,-32.0786,-86.6984
+tier5_wild_share,"Tier-5 Wild Fauna Share (60b)",%,10000,43.812500,10.083472,88.888889,0.000000,45.076389,0.197636,4.4703,86.7728
+genome_cache_384_hit,"Genome SHA-256 384-FIFO Hit",%,10000,0.000000,0.000000,87.503767,0.024884,87.503767,0.000488,3516.4841,98.9183
+unique_genomes_600,"Unique Genomes / 600 Spawns",count,10000,600.000000,0.000000,74.977400,0.149303,-525.022600,0.002926,-3516.4841,-98.9183
+diet_parity,"Herbivore-Carnivore Parity",0..1,10000,0.626178,0.022032,0.985593,0.011010,0.359415,0.000491,14.3344,86.6047
+coop4_bio_scale,"4P Co-op Biomass Multiplier",x,10000,4.000000,0.000000,2.549925,0.033854,-1.450075,0.000664,-42.8329,-87.1668
+coop4_dna_scale,"4P Co-op DNA Multiplier",x,10000,5.601600,0.082874,3.819285,0.128531,-1.782315,0.001090,-32.0460,-86.8048
+combat_unfair_hit,"Untelegraphed/Stunned Hit Rate",%,10000,79.708875,3.247746,0.000000,0.000000,-79.708875,0.063656,-24.5428,-88.8142
+bilateral_roi,"Authoritative Stat/Complexity",pts/c,10000,0.538992,0.082488,0.609534,0.067241,0.070542,0.000544,2.5416,86.6547
