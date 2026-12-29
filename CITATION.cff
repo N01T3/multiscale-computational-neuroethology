@@ -1,21 +1,31 @@
 cff-version: 1.2.0
-message: "If you use this computational methodology, simulation code, or frozen dataset, please cite it as below."
+message: "If you use this software, simulation code, or derived dataset, please cite it as below."
 type: software
-title: "Multi-Scale Computational Neuroethology Framework"
+title: "Code and Derived Verification Data for a Multi-Scale Computational Neuroethology Framework"
 version: "1.0.0"
-date-released: "2026-12-28"
+date-released: "2026-12-29"
 license: MIT
+url: "https://matrovian.com"
+repository-code: "https://github.com/N01T3/multiscale-computational-neuroethology"
 authors:
   - family-names: "Pavan"
     given-names: "Matheus"
     orcid: "https://orcid.org/0009-0006-4123-3419"
+    city: "Cerqueira César"
+    region: "SP"
+    country: "BR"
   - family-names: "Portela"
     given-names: "Davi Augusto"
     orcid: "https://orcid.org/0009-0004-8787-1227"
+    city: "Cerqueira César"
+    region: "SP"
+    country: "BR"
 keywords:
+  - computational neuroethology
   - computational neuroscience
   - dopaminergic synaptic plasticity
   - active inference
   - patch-leaving
+  - Balloon-Windkessel
   - neural heterogeneity
   - reproducibility
