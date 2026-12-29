@@ -1,0 +1,286 @@
+{
+  "seed_master": 20261227,
+  "t3_1_mvt_gud": {
+    "kappa_per_min": 0.012,
+    "travel_sweep": [
+      {
+        "tau_travel_min": 2.0,
+        "conditions": {
+          "C_CONV": {
+            "t_star_mvt_min": 14.49,
+            "actual_rmst_min": 8.87,
+            "ratio_actual_to_mvt": 0.612,
+            "gud_marginal_rate": 0.4999,
+            "regime": "premature_abandonment"
+          },
+          "Obj_Only": {
+            "t_star_mvt_min": 17.61,
+            "actual_rmst_min": 46.09,
+            "ratio_actual_to_mvt": 2.617,
+            "gud_marginal_rate": 0.7579,
+            "regime": "under_leaving_perseveration"
+          },
+          "C_NEURO": {
+            "t_star_mvt_min": 17.61,
+            "actual_rmst_min": 57.16,
+            "ratio_actual_to_mvt": 3.245,
+            "gud_marginal_rate": 0.7579,
+            "regime": "under_leaving_perseveration"
+          }
+        }
+      },
+      {
+        "tau_travel_min": 5.0,
+        "conditions": {
+          "C_CONV": {
+            "t_star_mvt_min": 22.02,
+            "actual_rmst_min": 8.87,
+            "ratio_actual_to_mvt": 0.403,
+            "gud_marginal_rate": 0.4568,
+            "regime": "premature_abandonment"
+          },
+          "Obj_Only": {
+            "t_star_mvt_min": 27.29,
+            "actual_rmst_min": 46.09,
+            "ratio_actual_to_mvt": 1.689,
+            "gud_marginal_rate": 0.6748,
+            "regime": "under_leaving_perseveration"
+          },
+          "C_NEURO": {
+            "t_star_mvt_min": 27.29,
+            "actual_rmst_min": 57.16,
+            "ratio_actual_to_mvt": 2.094,
+            "gud_marginal_rate": 0.6748,
+            "regime": "under_leaving_perseveration"
+          }
+        }
+      },
+      {
+        "tau_travel_min": 10.0,
+        "conditions": {
+          "C_CONV": {
+            "t_star_mvt_min": 29.77,
+            "actual_rmst_min": 8.87,
+            "ratio_actual_to_mvt": 0.298,
+            "gud_marginal_rate": 0.4162,
+            "regime": "premature_abandonment"
+          },
+          "Obj_Only": {
+            "t_star_mvt_min": 37.75,
+            "actual_rmst_min": 46.09,
+            "ratio_actual_to_mvt": 1.221,
+            "gud_marginal_rate": 0.5953,
+            "regime": "near_optimal_mvt"
+          },
+          "C_NEURO": {
+            "t_star_mvt_min": 37.75,
+            "actual_rmst_min": 57.16,
+            "ratio_actual_to_mvt": 1.514,
+            "gud_marginal_rate": 0.5953,
+            "regime": "under_leaving_perseveration"
+          }
+        }
+      },
+      {
+        "tau_travel_min": 15.0,
+        "conditions": {
+          "C_CONV": {
+            "t_star_mvt_min": 35.22,
+            "actual_rmst_min": 8.87,
+            "ratio_actual_to_mvt": 0.252,
+            "gud_marginal_rate": 0.3898,
+            "regime": "premature_abandonment"
+          },
+          "Obj_Only": {
+            "t_star_mvt_min": 45.46,
+            "actual_rmst_min": 46.09,
+            "ratio_actual_to_mvt": 1.014,
+            "gud_marginal_rate": 0.5426,
+            "regime": "near_optimal_mvt"
+          },
+          "C_NEURO": {
+            "t_star_mvt_min": 45.46,
+            "actual_rmst_min": 57.16,
+            "ratio_actual_to_mvt": 1.257,
+            "gud_marginal_rate": 0.5426,
+            "regime": "under_leaving_perseveration"
+          }
+        }
+      }
+    ]
+  },
+  "t3_2_novelty_stability_pareto": {
+    "alpha_fit": 0.005415,
+    "frontier": [
+      {
+        "K": 0,
+        "c_hit": 0.0,
+        "unique_per_600": 600.0,
+        "novelty_norm": 1.0
+      },
+      {
+        "K": 32,
+        "c_hit": 0.1591,
+        "unique_per_600": 504.54,
+        "novelty_norm": 0.973
+      },
+      {
+        "K": 64,
+        "c_hit": 0.2929,
+        "unique_per_600": 424.26,
+        "novelty_norm": 0.9459
+      },
+      {
+        "K": 128,
+        "c_hit": 0.5,
+        "unique_per_600": 300.0,
+        "novelty_norm": 0.8919
+      },
+      {
+        "K": 192,
+        "c_hit": 0.6464,
+        "unique_per_600": 212.13,
+        "novelty_norm": 0.838
+      },
+      {
+        "K": 256,
+        "c_hit": 0.75,
+        "unique_per_600": 150.0,
+        "novelty_norm": 0.7841
+      },
+      {
+        "K": 384,
+        "c_hit": 0.875,
+        "unique_per_600": 75.0,
+        "novelty_norm": 0.6768
+      },
+      {
+        "K": 512,
+        "c_hit": 0.9375,
+        "unique_per_600": 37.5,
+        "novelty_norm": 0.5705
+      },
+      {
+        "K": 640,
+        "c_hit": 0.9688,
+        "unique_per_600": 18.75,
+        "novelty_norm": 0.4662
+      }
+    ],
+    "optimal_K_by_novelty_weight": [
+      {
+        "w_nov": 0.0,
+        "K_star": 640.0,
+        "c_hit_star": 0.9687,
+        "unique_star": 18.8
+      },
+      {
+        "w_nov": 0.15,
+        "K_star": 640.0,
+        "c_hit_star": 0.9687,
+        "unique_star": 18.8
+      },
+      {
+        "w_nov": 0.25,
+        "K_star": 551.6,
+        "c_hit_star": 0.9496,
+        "unique_star": 30.3
+      },
+      {
+        "w_nov": 0.35,
+        "K_star": 460.8,
+        "c_hit_star": 0.9175,
+        "unique_star": 49.5
+      },
+      {
+        "w_nov": 0.5,
+        "K_star": 344.7,
+        "c_hit_star": 0.8454,
+        "unique_star": 92.8
+      },
+      {
+        "w_nov": 0.65,
+        "K_star": 229.5,
+        "c_hit_star": 0.7114,
+        "unique_star": 173.1
+      }
+    ]
+  },
+  "t3_3_neuromodulators_pupillometry": {
+    "C_CONV": {
+      "LC_NE_unexpected_uncertainty": 1.2971,
+      "ACh_expected_entropy_nats": 1.1677,
+      "5HT_patience_index": 0.1271
+    },
+    "Obj_Only": {
+      "LC_NE_unexpected_uncertainty": 0.0625,
+      "ACh_expected_entropy_nats": 0.9226,
+      "5HT_patience_index": 0.9856
+    },
+    "C_NEURO": {
+      "LC_NE_unexpected_uncertainty": 0.0625,
+      "ACh_expected_entropy_nats": 0.6939,
+      "5HT_patience_index": 0.9856
+    },
+    "NE_reduction_obj_pct": 95.2,
+    "NE_reduction_full_pct": 95.2,
+    "ACh_entropy_reduction_full_pct": 40.6
+  },
+  "t3_4_human_kolling_shenhav_reaction_norms": {
+    "cohorts": {
+      "leheron_2020": {
+        "label": "Le Heron et al. (2020)",
+        "kappa_used": 0.092,
+        "kolling_vs_shenhav": {
+          "r_kolling_shenhav": 0.4577,
+          "vif": 1.265,
+          "cv_nll_kolling_only_2p": 6809.39,
+          "cv_nll_shenhav_only_2p": 7777.81,
+          "cv_nll_combined_3p": 6770.14,
+          "delta_nll_adding_shenhav_to_kolling": -39.25
+        },
+        "dynamic_reaction_norms": {
+          "n_subjects": 39,
+          "tertile_z_means": [
+            0.092,
+            0.168,
+            0.247
+          ],
+          "friedman_chi2": 8.821,
+          "friedman_p": 0.012152062017067032,
+          "predict_t3_mae_static_global": 0.706,
+          "predict_t3_mae_online_adapt": 0.323,
+          "mae_reduction_pct": 54.2,
+          "wilcoxon_p": 1.8741844542091712e-05
+        }
+      },
+      "contrerashuerta_2024": {
+        "label": "Contreras-Huerta et al. (2024)",
+        "kappa_used": 0.169,
+        "kolling_vs_shenhav": {
+          "r_kolling_shenhav": 0.4302,
+          "vif": 1.227,
+          "cv_nll_kolling_only_2p": 10826.42,
+          "cv_nll_shenhav_only_2p": 12209.79,
+          "cv_nll_combined_3p": 10853.28,
+          "delta_nll_adding_shenhav_to_kolling": 26.86
+        },
+        "dynamic_reaction_norms": {
+          "n_subjects": 29,
+          "tertile_z_means": [
+            0.23,
+            0.225,
+            0.16
+          ],
+          "friedman_chi2": 0.621,
+          "friedman_p": 0.7331940870814082,
+          "predict_t3_mae_static_global": 0.712,
+          "predict_t3_mae_online_adapt": 0.229,
+          "mae_reduction_pct": 67.8,
+          "wilcoxon_p": 3.725290298461914e-09
+        }
+      }
+    }
+  },
+  "total_elapsed_s": 1.78
+}

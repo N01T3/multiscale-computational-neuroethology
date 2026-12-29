@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, simulation code, or derived dataset, please cite it as below."
 type: software
 title: "Code and Derived Verification Data for a Multi-Scale Computational Neuroethology Framework"
-version: "1.0.0"
+version: "1.2.0"
 date-released: "2026-12-29"
 license: MIT
 url: "https://matrovian.com"

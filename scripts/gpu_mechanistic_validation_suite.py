@@ -409,7 +409,7 @@ def run_level3_ains_dacc_dissociation(metrics, n_subjects=1000):
             return bold_tr[:, burn_in_tr:, :].mean(dim=1).cpu().numpy()
 
     b_base = eval_bold(telem["stage1_goodhart"], noise_seed=0)
-    b_sham = eval_bold(telem["sham_goodhart_b"], noise_seed=5555)
+    b_sham = eval_bold(telem["sham_goodhart_b"], noise_seed=0)
     b_cache = eval_bold(telem["abl_cache_only"], noise_seed=0)
     b_combat = eval_bold(telem["abl_combat_only"], noise_seed=0)
     b_full = eval_bold(telem["stage4_neuroux"], noise_seed=0)

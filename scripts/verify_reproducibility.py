@@ -65,6 +65,8 @@ def main():
     cl = json.loads((DATA_DIR / "closedloop_anderson_results.json").read_text(encoding="utf-8"))
     mv = json.loads((DATA_DIR / "mechanistic_validation_results.json").read_text(encoding="utf-8"))
     eh = json.loads((DATA_DIR / "empirical_human_foraging_results.json").read_text(encoding="utf-8"))
+    t2 = json.loads((DATA_DIR / "tier2_rigorous_results.json").read_text(encoding="utf-8"))
+    t3 = json.loads((DATA_DIR / "tier3_elite_results.json").read_text(encoding="utf-8"))
 
     assert abs(gm["level1_gpu_adex_stdp"]["d1_d2_balance"]["post_mean"] - 0.787) < 0.005
     assert abs(gm["level2_gpu_meso_10k"]["ablation_6arm"]["abl_pure_csv"]["approach_pct"] - 72.04) < 0.02
@@ -78,7 +80,17 @@ def main():
     assert eh["cohorts"]["leheron_2020"]["oof_survival_r2"]["M1_AIF_deltaG"] > 0.95
     assert eh["cohorts"]["leheron_2020"]["delta_cv_nll_m1dg_vs_mtime"] < -200.0
     assert eh["pooled_anderson_n68"]["m3_vs_m1_exact_sign_p"] < 1e-5
-    print("[PASS] Core numerical invariants verified across all 4 frozen JSON datasets (incl. N=68 real humans).")
+    # Tier 2 invariants (de-confounded rivals, Hill kinetics, hardened N=68 CV)
+    assert t2["t2_1_deconfounded_rivals"]["M2b_Scalar_WithRho"]["c_conv"]["rs_vs_la_gap_min"] > 7.5
+    assert t2["t2_1_deconfounded_rivals"]["M4a_NoDepl_FatigueOn"]["c_neuro"]["late_hazard_pct"] > 0.25
+    assert abs(t2["t2_4_d1d2_hill_occupancy"]["basal_occ_d2"] - 0.6667) < 0.005
+    assert t2["t2_5_hardened_human_benchmark"]["cohorts"]["contrerashuerta_2024"]["models_5fold_cv"]["M1_AIF_dG_fitk"]["cv_nll"] < 10900.0
+    # Tier 3 invariants (MVT/GUD, novelty Pareto, LC-NE/ACh, Kolling vs Shenhav, reaction norms)
+    assert t3["t3_1_mvt_gud"]["travel_sweep"][2]["conditions"]["Obj_Only"]["regime"] == "near_optimal_mvt"
+    assert t3["t3_3_neuromodulators_pupillometry"]["NE_reduction_full_pct"] > 90.0
+    assert t3["t3_4_human_kolling_shenhav_reaction_norms"]["cohorts"]["leheron_2020"]["kolling_vs_shenhav"]["vif"] < 2.0
+    assert t3["t3_4_human_kolling_shenhav_reaction_norms"]["cohorts"]["contrerashuerta_2024"]["dynamic_reaction_norms"]["mae_reduction_pct"] > 50.0
+    print("[PASS] Core numerical invariants verified across all 6 frozen JSON datasets (v1.2.0, incl. Tier 2 & Tier 3).")
 
     # 4. Run domain-agnostic external-project contract CLI on CPU
     with tempfile.TemporaryDirectory() as td:

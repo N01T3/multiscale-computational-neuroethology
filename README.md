@@ -4,6 +4,8 @@
 
 **Counterfactual evaluation of ecological contingencies — from dopaminergic synaptic plasticity to closed-loop Active Inference patch-leaving under phenotypic heterogeneity**
 
+[![Version](https://img.shields.io/badge/Release-v1.2.0-0F2942.svg)](https://github.com/N01T3/multiscale-computational-neuroethology/releases)
+[![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25738408-0B6E69.svg)](https://doi.org/10.5281/zenodo.25738408)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0B6E69.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-0F2942.svg)](requirements.txt)
 [![PyTorch 2.11](https://img.shields.io/badge/PyTorch-2.11.0-EE4C2C.svg)](requirements.txt)
@@ -53,7 +55,9 @@ flowchart LR
 | **Level 3** | 116-ROI human connectome (`Schaefer-2018` + `Pauli-2018`) with 3T nonlinear *Balloon–Windkessel* hemodynamics (`N = 1,000`) and 2×2 `aINS` / `dACC` functional double dissociation | `scripts/gpu_multiscale_neuro_engine.py`<br>`scripts/gpu_mechanistic_validation_suite.py` |
 | **External CLI** | Domain-agnostic 4-variable `(u_unfair, p_eq, c_stab, q_ux)` counterfactual triage screen with `Sham` control, `q_ux` ablation, Anderson ceiling, and `GO / NO-GO` verdict | `scripts/run_external_contract.py` |
 | **Empirical Benchmark** | Leak-free 5-fold subject-grouped CV on two public human patch-foraging cohorts (`N = 68` participants, `5,611` decisions; upstream CSVs fetched on demand) | `scripts/empirical_human_foraging_benchmark.py` |
-| **Verification** | Automated CPU integrity audit (SHA-256 manifest, syntax, zero local-path leaks, frozen numerical invariants, CLI smoke test) | `scripts/verify_reproducibility.py` |
+| **Tier 2 · De-confounding & Pharmacology** | De-confounded rivals (`M2b_Scalar_WithRho`, `M4a/M4b/M4c`), decoupled high-sensory `ρ_i`, asymmetric D1/D2 Hill occupancy, and hardened `N = 68` CV benchmark (MVT, Weibull, quadratic GLM, fold-fitted `κ`) | `scripts/run_tier2_rigorous_suite.py` |
+| **Tier 3 · Evolutionary Optimality & Human Tests** | Charnov MVT `T*_MVT`/GUD regimes, FIFO cache stability–novelty Pareto, LC–NE/ACh/5-HT pupillometry proxies, Kolling vs. Shenhav collinearity (`VIF = 1.23–1.27`), and online block-to-block adaptation (`-54.2%` to `-67.8%` MAE) | `scripts/run_tier3_elite_suite.py` |
+| **Verification** | Automated CPU integrity audit (SHA-256 manifest, syntax, zero local-path leaks, all 6 frozen JSON datasets, CLI smoke test) | `scripts/verify_reproducibility.py` |
 
 ---
 
@@ -84,7 +88,9 @@ flowchart LR
 │   ├── gpu_multiscale_results.json
 │   ├── mechanistic_validation_results.json
 │   ├── scientific_metrics_10k.csv
-│   └── scientific_report_10k.txt
+│   ├── scientific_report_10k.txt
+│   ├── tier2_rigorous_results.json
+│   └── tier3_elite_results.json
 ├── scripts/
 │   ├── verify_reproducibility.py              # Automated CPU integrity & invariant checker
 │   ├── run_external_contract.py               # Domain-agnostic 4-variable triage CLI
@@ -93,6 +99,8 @@ flowchart LR
 │   ├── gpu_retention_survival_module.py       # Survival analysis, 6-arm ablation, 5×5 sweep
 │   ├── gpu_closedloop_anderson_validation.py  # Coupled-network check, B(π) loop, Anderson proof
 │   ├── gpu_mechanistic_validation_suite.py    # Rival models, aINS/dACC dissociation, power
+│   ├── run_tier2_rigorous_suite.py            # v1.2.0 de-confounding, Hill kinetics, hardened CV
+│   ├── run_tier3_elite_suite.py               # v1.2.0 MVT/GUD, Pareto, NE/ACh/5-HT, Kolling/Shenhav
 │   ├── empirical_human_foraging_benchmark.py  # Public human cohorts (N=68, 5,611 trials)
 │   ├── render_biorxiv_figures_en.py           # Preprint Figures 1–7 renderer (EN)
 │   └── render_highres_figures.py              # High-resolution figure renderer (PT)
@@ -139,6 +147,15 @@ python scripts/run_external_contract.py \
 ```
 
 Outputs a structured JSON triage report covering the closed-loop 60-min Active Inference `B(π)` + *OpAL* survival contrast (`RMST`, `IRR`), an independent-seed negative `Sham` control, an objective-only ablation holding `q_ux` at baseline, the Anderson (1955) phenotypic coverage bound, and a `GO_FOR_HUMAN_VALIDATION` / `NO-GO` verdict.
+
+### 4. Re-run Tier 2 & Tier 3 CPU Suites (v1.2.0)
+
+```bash
+python -u scripts/run_tier2_rigorous_suite.py
+python -u scripts/run_tier3_elite_suite.py
+```
+
+Both suites run deterministically on CPU under `SEED_MASTER = 20261227` (fetching public upstream human foraging CSVs on demand into `~/.cache/neuroethology_foraging`, or `GENESIS_FORAGING_CACHE`).
 
 ---
 
